@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercices JavaScript - Nombres et motifs</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+            width: 100%;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            max-width: 1200px;
+            width: 100%;
+        }
+        
+        .exercise {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            padding: 25px;
+            width: 100%;
+            max-width: 350px;
+            transition: transform 0.3s ease;
+        }
+        
+        .exercise:hover {
+            transform: translateY(-5px);
+        }
+        
+        .exercise h2 {
+            color: #2c5364;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .exercise p {
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        
+        .input-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus {
+            border-color: #2c5364;
+            outline: none;
+        }
+        
+        button {
+            background: linear-gradient(to right, #0f2027, #203a43);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            width: 100%;
+            transition: opacity 0.3s;
+            margin-top: 10px;
+        }
+        
+        button:hover {
+            opacity: 0.9;
+        }
+        
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #f8f9fa;
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        .primes-result {
+            color: #0f2027;
+        }
+        
+        .factors-result {
+            color: #203a43;
+        }
+        
+        .average-result {
+            color: #2c5364;
+        }
+        
+        .pattern-result {
+            color: #0f2027;
+            font-family: monospace;
+            line-height: 1.4;
+            white-space: pre;
+            text-align: left;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .instructions {
+            font-size: 0.9rem;
+            margin-top: 10px;
+            color: #666;
+            font-style: italic;
+        }
+        
+        footer {
+            margin-top: 40px;
+            color: white;
+            text-align: center;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .exercise {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Exercices JavaScript</h1>
+        <p class="subtitle">Nombres premiers, facteurs, moyennes et motifs</p>
+    </header>
+    
+    <div class="container">
+        <div class="exercise">
+            <h2>1. Nombres premiers (1-100)</h2>
+            <p>Ce programme affiche tous les nombres premiers entre 1 et 100.</p>
+            
+            <button onclick="displayPrimes()">Afficher les nombres premiers</button>
+            
+            <div class="result primes-result" id="primesResult">
+                Les nombres premiers s'afficheront ici.
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h2>2. Facteurs d'un nombre</h2>
+            <p>Ce programme trouve et affiche tous les facteurs d'un nombre.</p>
+            
+            <div class="input-group">
+                <label for="number">Entrez un nombre :</label>
+                <input type="number" id="number" min="1" placeholder="Ex: 36">
+            </div>
+            
+            <button onclick="findFactors()">Trouver les facteurs</button>
+            
+            <div class="result factors-result" id="factorsResult">
+                Les facteurs s'afficheront ici.
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h2>3. Moyenne des nombres positifs</h2>
+            <p>Ce programme calcule la moyenne des nombres positifs saisis.</p>
+            <p class="instructions">Entrez un nombre négatif pour terminer la saisie.</p>
+            
+            <button onclick="calculateAverage()">Commencer la saisie</button>
+            
+            <div class="result average-result" id="averageResult">
+                La moyenne s'affichera ici.
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h2>4. Motif triangulaire</h2>
+            <p>Ce programme génère un motif triangulaire avec des étoiles.</p>
+            
+            <div class="input-group">
+                <label for="height">Hauteur du triangle :</label>
+                <input type="number" id="height" min="1" max="10" placeholder="Ex: 5">
+            </div>
+            
+            <button onclick="generatePattern()">Générer le motif</button>
+            
+            <div class="result pattern-result" id="patternResult">
+                Le motif s'affichera ici.
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Exercices JavaScript - Nombres premiers, facteurs, moyennes et motifs</p>
+    </footer>
+
+    <script>
+        // Exercice 1: Afficher les nombres premiers entre 1 et 100
+        function displayPrimes() {
+            let primes = [];
+            
+            // Fonction pour vérifier si un nombre est premier
+            function isPrime(num) {
+                if (num <= 1) return false;
+                if (num === 2) return true;
+                if (num % 2 === 0) return false;
+                
+                for (let i = 3; i <= Math.sqrt(num); i += 2) {
+                    if (num % i === 0) return false;
+                }
+                
+                return true;
+            }
+            
+            // Trouver tous les nombres premiers entre 1 et 100
+            for (let i = 1; i <= 100; i++) {
+                if (isPrime(i)) {
+                    primes.push(i);
+                }
+            }
+            
+            document.getElementById('primesResult').textContent = primes.join(', ');
+        }
+        
+        // Exercice 2: Trouver les facteurs d'un nombre
+        function findFactors() {
+            const numberInput = document.getElementById('number');
+            const resultElement = document.getElementById('factorsResult');
+            
+            const number = parseInt(numberInput.value);
+            
+            if (isNaN(number) || number < 1) {
+                resultElement.textContent = "Veuillez entrer un nombre valide supérieur à 0.";
+                return;
+            }
+            
+            let factors = [];
+            
+            // Trouver tous les facteurs
+            for (let i = 1; i <= number; i++) {
+                if (number % i === 0) {
+                    factors.push(i);
+                }
+            }
+            
+            resultElement.textContent = `Les facteurs de ${number} sont : ${factors.join(', ')}`;
+        }
+        
+        // Exercice 3: Calculer la moyenne des nombres positifs
+        function calculateAverage() {
+            const resultElement = document.getElementById('averageResult');
+            let numbers = [];
+            let input;
+            
+            // Demander à l'utilisateur de saisir des nombres jusqu'à ce qu'il entre un nombre négatif
+            do {
+                input = parseFloat(prompt("Entrez un nombre positif (ou un nombre négatif pour terminer) :"));
+                
+                if (!isNaN(input) && input >= 0) {
+                    numbers.push(input);
+                }
+            } while (!isNaN(input) && input >= 0);
+            
+            // Calculer la moyenne
+            if (numbers.length > 0) {
+                const sum = numbers.reduce((acc, num) => acc + num, 0);
+                const average = sum / numbers.length;
+                
+                resultElement.textContent = `Moyenne des ${numbers.length} nombres : ${average.toFixed(2)}`;
+            } else {
+                resultElement.textContent = "Aucun nombre positif saisi.";
+            }
+        }
+        
+        // Exercice 4:motif triangulaire
+        function generatePattern() {
+            const heightInput = document.getElementById('height');
+            const resultElement = document.getElementById('patternResult');
+            
+            const height = parseInt(heightInput.value);
+            
+            if (isNaN(height) || height < 1 || height > 10) {
+                resultElement.textContent = "Veuillez entrer une hauteur valide entre 1 et 10.";
+                return;
+            }
+            
+            let pattern = "";
+            
+            // Générer le motif triangulaire
+            for (let i = 1; i <= height; i++) {
+                // Ajouter des étoiles (nombre impair: 1, 3, 5, ...)
+                const stars = "*".repeat(2 * i - 1);
+                
+                // Centrer le motif en ajoutant des espaces
+                const spaces = " ".repeat(height - i);
+                
+                pattern += spaces + stars + "\n";
+            }
+            
+            resultElement.textContent = pattern;
+        }
+    </script>
+</body>
+</html>

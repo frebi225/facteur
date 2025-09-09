@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercice 1 - Manipulation de chaînes</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f8fa;
+            color: #333;
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .input-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+        input[type="text"]:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+        .results {
+            background-color: #f8f9fa;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            border-radius: 0 5px 5px 0;
+        }
+        .result-item {
+            margin: 10px 0;
+            padding: 8px;
+            background-color: #e8f4fc;
+            border-radius: 5px;
+        }
+        .result-label {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .instructions {
+            background-color: #ffeaa7;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Manipulation de chaînes de caractères</h1>
+        
+        <div class="input-group">
+            <label for="inputString">Saisissez une chaîne de caractères :</label>
+            <input type="text" id="inputString" placeholder="Tapez votre texte ici...">
+        </div>
+        
+        <div class="results">
+            <h2>Résultats :</h2>
+            <div class="result-item">
+                <span class="result-label">Longueur de la chaîne :</span>
+                <span id="lengthResult">0</span>
+            </div>
+            
+            <div class="result-item">
+                <span class="result-label">Trois premiers caractères :</span>
+                <span id="substringResult">-</span>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <p><strong>Instructions :</strong> Saisissez une chaîne de caractères dans le champ ci-dessus. La longueur de la chaîne et les trois premiers caractères seront affichés automatiquement.</p>
+        </div>
+    </div>
+
+    <script>
+        // Sélection des éléments du DOM
+        const inputElement = document.getElementById('inputString');
+        const lengthResultElement = document.getElementById('lengthResult');
+        const substringResultElement = document.getElementById('substringResult');
+
+        // Fonction pour mettre à jour les résultats
+        function updateResults() {
+            const inputString = inputElement.value;
+            
+            // Calcul de la longueur
+            const length = inputString.length;
+            lengthResultElement.textContent = length;
+            
+            // Extraction des trois premiers caractères
+            let substring = '-';
+            if (length >= 3) {
+                substring = inputString.substring(0, 3);
+            } else if (length > 0) {
+                substring = inputString;
+            }
+            substringResultElement.textContent = substring;
+        }
+
+        // Écouteur d'événement pour détecter les saisies
+        inputElement.addEventListener('input', updateResults);
+    </script>
+</body>
+</html>
